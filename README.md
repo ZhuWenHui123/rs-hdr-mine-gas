@@ -64,7 +64,6 @@ src/train_router.py    fit TF-IDF + L2 SGD logistic classifier
 src/grid_search.py     search beta and eta by macro-F1
 src/evaluate_router.py reproduce the table above
 src/benchmark.py       latency at the core, node and paper boundaries
-src/rewrite_corpus.py  builds the supplementary corpus with repaired modifiers
 configs/         hyper-parameters in YAML
 results/         metrics produced by the scripts
 .github/workflows/reproduce.yml   runs the full pipeline on every push
@@ -167,23 +166,6 @@ Citation of the package itself is described in `CITATION.cff`.
    src.benchmark --mode paper`.
 5. The corpus wording follows the paper: gas parameter query, video image
    verification, and knowledge-base query.
-6. A supplementary corpus, `router_train_clean.jsonl` / `router_test_clean.jsonl`,
-   rewrites the modifier block of each query in place so that roughly 17% of the
-   queries no longer join an address term, a time word and a place name without a
-   separator. Labels, split sizes and keyword sets are unchanged; only word order
-   differs. On this split the fused router reaches 99.373% accuracy and 99.419%
-   macro-F1, the semantic channel rises from 84.174% to 89.627% because its
-   bigrams are no longer interrupted, and the rule channel moves by less than
-   0.1 point. **Only the rows computed on `router_*.jsonl` correspond to the paper.**
-   The supplementary corpus is provided to show that the channel ranking and the
-   gain from fusion do not depend on the concatenation artefacts of the template
-   generator. Reproduce it with:
-
-   ```bash
-   python -m src.train_router --data data/router_train_clean.jsonl --out artifacts/router_weights_clean
-   python -m src.evaluate_router --data data/router_test_clean.jsonl \
-          --model-dir artifacts/router_weights_clean --tag _clean
-   ```
 
 ## License and citation
 

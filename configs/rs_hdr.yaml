@@ -1,0 +1,51 @@
+﻿# RS-HDR configuration
+# Values follow the paper; the grid search re-derives beta and eta from data.
+
+router:
+  beta: 0.167            # weight of the rule channel in the fused score
+  eta: 0.45              # confidence gate for dispatch vs. fallback
+  beta_grid: 31          # number of equally spaced points over [0, 1]
+  eta_grid: 31
+  objective: macro_f1
+
+semantic_channel:
+  vectorizer:
+    token_pattern: '(?u)\b\w+\b'
+    ngram_range: [1, 2]
+    lowercase: true
+  classifier:
+    loss: log_loss
+    penalty: l2
+    alpha: 1.0e-4
+    max_iter: 1000
+    random_state: 42
+    learning_rate: optimal
+
+rule_channel:
+  match: substring
+  normalization: share_of_total_hits
+  activation: total_hits_gt_zero
+
+data:
+  train: data/router_train.jsonl
+  test: data/router_test.jsonl
+  validation_fraction: 0.10
+  seed: 42
+
+evaluation:
+  metrics: [accuracy, macro_f1, per_class_recall, latency_mean_ms, latency_median_ms, tokens]
+  tokens_per_query: 0
+
+environment:
+  # configuration reported in the paper
+  os: Windows 10
+  python: "3.10"
+  cpu: "Intel Core i5-8300H @ 2.30 GHz"
+  gpu: "NVIDIA GeForce GTX 1050 Ti"
+  memory_gb: 16
+  routing_device: cpu
+  vision_and_forecast_device: gpu
+  backend: LangGraph (reusable nodes)
+  classifier: scikit-learn
+  base_models: official APIs, no fine-tuning
+

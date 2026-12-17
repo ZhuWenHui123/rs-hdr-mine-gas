@@ -1,0 +1,43 @@
+name: reproduce
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Train the semantic channel
+        run: python -m src.train_router
+
+      - name: Grid search beta and eta
+        run: python -m src.grid_search
+
+      - name: Evaluate on the test split
+        run: python -m src.evaluate_router
+
+      - name: Show metrics
+        run: cat results/metrics.json
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: rs-hdr-results
+          path: |
+            results/metrics.json
+            results/grid_search.json
+            results/beta_sweep.json

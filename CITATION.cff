@@ -1,0 +1,19 @@
+﻿cff-version: 1.2.0
+message: "If you use this package, please cite the paper below."
+title: "RS-HDR: Reproducibility package for Embodied Multi-Agent Intelligence for Low-Latency Mine-Gas Monitoring"
+type: software
+license: MIT
+repository-code: "https://github.com/<USER>/rs-hdr-mine-gas"
+authors:
+  - family-names: Zhu
+    given-names: Wenhui
+  - family-names: Tian
+    given-names: Feng
+  - family-names: Zhou
+    given-names: Yuanguo
+  - family-names: Zhang
+    given-names: Ke
+  - family-names: Hao
+    given-names: Chunyang
+version: 1.0.0
+date-released: 2026-12-17

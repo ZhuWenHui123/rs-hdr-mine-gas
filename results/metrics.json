@@ -1,0 +1,65 @@
+{
+  "config": {
+    "beta": 0.167,
+    "eta": 0.45,
+    "test_size": 3191,
+    "data": "E:\\Multi_Agent\\reproducibility_release\\data\\router_test.jsonl",
+    "metric_note": "macro_f1_with_fallback counts the fallback node as a class"
+  },
+  "semantic_only": {
+    "accuracy": 84.174,
+    "macro_f1_3class": 83.57,
+    "macro_f1_with_fallback": 62.678,
+    "per_class_recall": {
+      "gas_analysis_agent": 53.41,
+      "YOLO_agent": 99.37,
+      "enhanced_coal_mine_rag_agent": 100.0
+    },
+    "latency_mean_ms": 1.22,
+    "latency_median_ms": 1.14,
+    "tokens_per_query": 0,
+    "fallback_rate": 0.0
+  },
+  "rule_only": {
+    "accuracy": 92.73,
+    "macro_f1_3class": 92.55,
+    "macro_f1_with_fallback": 69.412,
+    "per_class_recall": {
+      "gas_analysis_agent": 99.16,
+      "YOLO_agent": 97.21,
+      "enhanced_coal_mine_rag_agent": 81.03
+    },
+    "latency_mean_ms": 1.21,
+    "latency_median_ms": 1.13,
+    "tokens_per_query": 0,
+    "fallback_rate": 0.063
+  },
+  "rule_only_strict": {
+    "accuracy": 84.644,
+    "macro_f1_3class": 87.726,
+    "macro_f1_with_fallback": 65.794,
+    "per_class_recall": {
+      "gas_analysis_agent": 96.45,
+      "YOLO_agent": 89.37,
+      "enhanced_coal_mine_rag_agent": 67.0
+    },
+    "latency_mean_ms": 1.22,
+    "latency_median_ms": 1.14,
+    "tokens_per_query": 0,
+    "fallback_rate": 8.43
+  },
+  "fused": {
+    "accuracy": 99.718,
+    "macro_f1_3class": 99.724,
+    "macro_f1_with_fallback": 74.793,
+    "per_class_recall": {
+      "gas_analysis_agent": 99.16,
+      "YOLO_agent": 100.0,
+      "enhanced_coal_mine_rag_agent": 100.0
+    },
+    "latency_mean_ms": 1.2,
+    "latency_median_ms": 1.14,
+    "tokens_per_query": 0,
+    "fallback_rate": 0.0
+  }
+}

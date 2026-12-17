@@ -13,16 +13,20 @@ token consumption is zero by construction.
 
 `python -m src.evaluate_router` on the 3191-instruction test split:
 
-| Configuration | Accuracy (%) | Macro-F1, 3 classes (%) | Macro-F1, incl. fallback (%) | Latency (ms) | Tokens |
-|---|---|---|---|---|---|
-| Semantic channel only | 84.174 | 83.570 | 62.678 | 1.38 | 0 |
-| Rule channel only | 92.730 | 92.550 | 69.412 | 1.43 | 0 |
-| **RS-HDR (fused)** | **99.718** | **99.724** | **74.793** | **1.33** | **0** |
+| Configuration | Accuracy (%) | Macro-F1, 3 classes (%) | Macro-F1, incl. fallback (%) | Tokens |
+|---|---|---|---|---|
+| Semantic channel only | 84.174 | 83.570 | 62.678 | 0 |
+| Rule channel only | 92.729 | 92.550 | 69.412 | 0 |
+| **RS-HDR (fused)** | **99.718** | **99.724** | **74.793** | **0** |
 
 These are the paper's ablation numbers: 84.174 / 83.570 for the semantic channel,
-92.729 / 69.412 for the rule channel, and 99.718 / 99.724 for the fused router
-(92.730 and 69.412 here differ from the paper only in the last digit of rounding
-on the same predictions). Reproduced with `beta = 0.167`, `eta = 0.45`.
+92.729 / 69.412 for the rule channel, and 99.718 / 99.724 for the fused router.
+The rule-channel accuracy prints as 92.730 on a fresh run; the 0.001 difference
+is rounding of the same predictions. Reproduced with `beta = 0.167`, `eta = 0.45`.
+
+Latency is boundary dependent and reported in Note 4; the paper's 3.43 ms is the
+value at the pipeline boundary. At the bare decision boundary the fused router
+takes about 1.3 ms.
 
 **Metric convention.** The headline row reports macro-F1 over the three
 business classes. The ablation row reports macro-F1 over the four possible
@@ -33,9 +37,8 @@ high macro-F1. Both numbers are emitted for every configuration in
 `results/metrics.json`, so either convention can be checked.
 
 Accuracy and macro-F1 are deterministic (`random_state=42`). Latency is
-measured per decision on a single desktop CPU at the bare decision boundary;
-the paper's 3.43 ms was taken inside the LangGraph routing node with the full
-pipeline running. Note 4 below reconciles the two boundaries.
+boundary dependent and is tabulated in Note 4; the paper's 3.43 ms was taken
+inside the LangGraph routing node with the full pipeline running.
 
 ## Quick start
 

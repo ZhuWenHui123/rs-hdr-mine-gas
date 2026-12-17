@@ -34,9 +34,7 @@ treats the fallback node as a fourth class; the paper's 69.412 for the rule
 channel uses that convention, because unmatched queries are abstentions rather
 than silent assignments and should not be rewarded as correct predictions.
 
-Accuracy and macro-F1 are deterministic (`random_state=42`). Latency is
-boundary dependent and is tabulated in Note 4; the paper's 3.43 ms was taken
-inside the LangGraph routing node with the full pipeline running.
+Accuracy and macro-F1 are deterministic (`random_state=42`).
 
 ## Quick start
 
@@ -65,7 +63,7 @@ src/router.py    RuleScorer, MLScorer, HybridRouter
 src/train_router.py    fit TF-IDF + L2 SGD logistic classifier
 src/grid_search.py     search beta and eta by macro-F1
 src/evaluate_router.py reproduce the table above
-src/benchmark.py       latency at the core and node boundaries
+src/benchmark.py       latency at the core, node and paper boundaries
 src/rewrite_corpus.py  builds the supplementary corpus with repaired modifiers
 configs/         hyper-parameters in YAML
 results/         metrics produced by the scripts
@@ -124,7 +122,7 @@ place names to mimic colloquial phrasing. Queries are 8-41 characters long,
 
 **Limitation.** Template-generated corpora cannot cover the long tail of real
 utterances, so the accuracies above are intended for *comparison across
-mechanisms*, not as absolute field performance. See the paper, Section 6.2.
+mechanisms*, not as absolute field performance.
 
 ## Data availability
 
@@ -176,7 +174,7 @@ Citation of the package itself is described in `CITATION.cff`.
    differs. On this split the fused router reaches 99.373% accuracy and 99.419%
    macro-F1, the semantic channel rises from 84.174% to 89.627% because its
    bigrams are no longer interrupted, and the rule channel moves by less than
-   0.1 point. **Only the first row of the results table corresponds to the paper.**
+   0.1 point. **Only the rows computed on `router_*.jsonl` correspond to the paper.**
    The supplementary corpus is provided to show that the channel ranking and the
    gain from fusion do not depend on the concatenation artefacts of the template
    generator. Reproduce it with:

@@ -1,4 +1,4 @@
-﻿# RS-HDR: Reproducibility Package
+# RS-HDR: Reproducibility Package
 
 Reference implementation, routing corpus and evaluation scripts for
 

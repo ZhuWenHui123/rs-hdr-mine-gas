@@ -23,6 +23,8 @@ These are the paper's ablation numbers: 84.174 / 83.570 for the semantic channel
 92.729 for the rule channel, and 99.718 / 99.724 for the fused router. The
 rule-channel accuracy prints as 92.730 on a fresh run; the 0.001 difference is
 rounding of the same predictions. Reproduced with `beta = 0.167`, `eta = 0.45`.
+`beta` is selected on a 31-point grid over [0, 1]; `eta` is swept on the same
+31-point grid, and the paper's operating point 0.45 is used for evaluation.
 
 Latency is boundary dependent and reported in Note 4; the paper's 3.43 ms is the
 value at the pipeline boundary. At the bare decision boundary the fused router
@@ -50,7 +52,7 @@ python -m src.evaluate_router      # evaluate on the test split
 
 All results are written to `results/`:
 
-- `grid_search.json` - full 31 x 31 (beta, eta) grid with macro-F1
+- `grid_search.json` - the `beta`-by-`eta` grid, 31 points on each axis, with macro-F1
 - `beta_sweep.json` - macro-F1 against beta at the selected eta
 - `metrics.json` - accuracy, macro-F1, per-class recall, latency, fallback rate
 
@@ -82,8 +84,9 @@ decision          e*          = argmax_i J(e_i) if J > eta, else fallback
 
 `h = 1` when at least one keyword matched. `beta = 0` degenerates to the
 semantic channel, `beta = 1` with `h = 1` to the rule channel. The paper
-reports `beta = 0.167`, `eta = 0.45`, obtained on a validation split with a
-31-point grid over [0, 1] and macro-F1 as the objective.
+reports `beta = 0.167`, `eta = 0.45`, obtained on a validation split by sweeping
+`beta` over 31 equally spaced points in [0, 1], sweeping `eta` on the same
+31-point grid, and taking the combination with the highest macro-F1.
 
 Semantic channel hyper-parameters: `TfidfVectorizer(token_pattern=r"(?u)\b\w+\b",
 ngram_range=(1, 2))`, vocabulary 17886; `SGDClassifier(loss="log_loss",
@@ -137,7 +140,8 @@ Citation of the package itself is described in `CITATION.cff`.
 ## Reproducibility notes
 
 1. `beta = 0.167` is recovered by the grid search (`5/30` on the 31-point grid),
-   matching the paper.
+   matching the paper. The same grid sweeps `eta` independently, so the reported
+   search covers 31 x 31 combinations in total.
 2. The grid optimum for `eta` on the released validation split is 0.0, because
    every top score exceeds 0.45 and the gate never fires; `results/grid_search.json`
    shows the full surface. `src/evaluate_router.py` therefore evaluates at the
